@@ -6,10 +6,10 @@ Fill in names, registration numbers, commit links and video timestamps. **Each m
 
 | Member | Module | Files / functions owned | Tests owned | Suggested technical challenge to present |
 |---|---|---|---|---|
-| Rohit Ranjan Soni | **NLU**: intent & slot extraction, date normalisation, classifier, Claude NLU | `complaint_assistant/nlu/*` (`RuleBasedNLU.parse`, `extract_slots`, `_complaint_text`, `find_date`, `Lexicon`, `ComplaintClassifier`, `ClaudeNLU`) | `tests/test_dates.py`, `tests/test_nlu.py`, `tests/test_llm_nlu.py`, `scripts/eval_nlu.py` | Corrections like "the 4th, not the 6th" (replaced-value detection), or the held-out accuracy gap and the LLM backend |
-| Rohit Ranjan Soni | **Dialogue management**: state frame, dependency graph, turn policy, confirmation gate | `complaint_assistant/dialogue/state.py` (`set_slot`, `dependents_of`, `missing_slots`), `dialogue/manager.py` (`handle`, `_route`, `_apply`, `_resolve`, `_lookup_visit`, `_choose_visit`, `_next`, `_submit`) | `tests/test_dialogue.py` | Re-checking the doctor after a date correction (defect #4 in 03_testing.md) |
-| Rohit Ranjan Soni | **Back-end services & data**: records lookup, ticketing write, policy KB, synthetic data | `complaint_assistant/services/*` (`HospitalRecordsService.find_visits`, `TicketService.create_ticket`, `add_working_days`, `PolicyKnowledgeBase.search`), `data/*.json` | `tests/test_services.py` | Failure injection with honest error reporting and no duplicate tickets (N5); working-day SLA |
-| Subir Kumar Biswas | **Interface, safety & evaluation**: UI, guardrails, responses, persistence, scenario harness | `app.py`, `complaint_assistant/cli.py`, `guardrails.py`, `responses.py`, `session.py`, `assistant.py`, `scenario_runner.py`, `scripts/run_scenarios.py`, `scenarios/scenarios.json` | `tests/test_scenarios.py` | Telling a current emergency from a past one in a complaint (`EMERGENCY_NOTE`) |
+| Rohit Ranjan Soni | **Problem, NLU & Dialogue management**: app startup, intent/slot extraction, date normalisation, classifier, Claude NLU, state frame, dependency graph, turn policy, confirmation gate | `complaint_assistant/nlu/*`, `complaint_assistant/dialogue/*` (`DialogueState`, `DialogueManager`) | `tests/test_dates.py`, `tests/test_nlu.py`, `tests/test_llm_nlu.py`, `tests/test_dialogue.py`, `scripts/eval_nlu.py` | Date corrections (`"the 4th, not the 6th"`), re-checking the doctor after a date change (defect #4), and ambiguity resolution (`UC4`) |
+| Subir Kumar Biswas | **Guardrails & guided flow**: emergency/medical-advice checks, UI, responses, guided multi-turn collection | `complaint_assistant/guardrails.py`, `app.py`, `complaint_assistant/cli.py`, `responses.py`, `scenario_runner.py`, `scenarios/scenarios.json` | `tests/test_scenarios.py` (`UC2`, `N1`, `N2`, extended antibiotic guardrail check) | Distinguishing a present emergency from a past-visit emergency narrative (`EMERGENCY_NOTE`) and antibiotic advice guardrails |
+| Shantanu Ranjan Talukdar | **Back-end services & failure handling**: records lookup, ticketing write, working-day SLA, policy KB, service outage handling | `complaint_assistant/services/*` (`HospitalRecordsService`, `TicketService`, `add_working_days`, `PolicyKnowledgeBase`), `data/*.json` | `tests/test_services.py` (`UC5`, `N5`) | Failure injection with honest error reporting and idempotency so retries create no duplicate tickets (`N5`) |
+| Uma Maheshwar | **Testing, evaluation, limitations, Phase II & close**: edge/regression test suite, metric justification, limitations analysis, Phase II roadmap | `tests/test_edge_and_regression.py`, `docs/03_testing.md`, `docs/05_phase2_plan.md`, `README.md` (Section 5 & Phase II/close) | `tests/test_edge_and_regression.py` (43 tests), `pytest` suite (`97` tests), `scripts/run_scenarios.py`, `scripts/eval_nlu.py` | Uncovering held-out and edge-case gaps (`"2 weeks ago"`, post-submission edit phrasing, status interruption/resume, guardrail precedence) without altering core app logic |
 
 Shared: `models.py` (data contracts, agreed together), `docs/`, `README.md`.
 
@@ -17,28 +17,25 @@ Shared: `models.py` (data contracts, agreed together), `docs/`, `README.md`.
 
 | Member | Registration No. | Technical contribution | Video timestamp | Demonstrated component | Repository evidence |
 |---|---|---|---|---|---|
-| Rohit Ranjan Soni | 2025AA05562 | NLU module, dialogue manager & state, mock services & data | [mm:ss–mm:ss] | Demo UC1 multi-slot extraction, UC3 correction + UC4 ambiguity with state sidebar, UC5 status + policy citation, N5 failure injection; runs `tests/test_nlu.py`, `tests/test_dates.py`, `tests/test_dialogue.py`, `tests/test_services.py` | https://github.com/Rohit-ranjan-soni/bits-sem3-convAI/commit/e8ff74391eeb4387400c10b591525b0e8023e740 `complaint_assistant/nlu/`, `complaint_assistant/dialogue/`, `complaint_assistant/services/`, `data/` |
-| Member 2 | [Reg] | [Module] | [mm:ss–mm:ss] | [Demonstrated component] | [commit links] |
-| Member 3 | [Reg] | [Module] | [mm:ss–mm:ss] | [Demonstrated component] | [commit links] |
-| Subir Kumar Biswas | [2025AB05089] | UI, guardrails, evaluation | [mm:ss–mm:ss] | App start-up, UC2 guided flow, N1/N2 guardrails; runs `scripts/run_scenarios.py` | [https://github.com/Rohit-ranjan-soni/bits-sem3-convAI/commit/c2470446a3b09f691285ecab950715ec40d41d2b] `app.py`, `guardrails.py`, `scenario_runner.py` |
+| Rohit Ranjan Soni | 2025AA05562 | Problem definition, app startup, NLU module (`UC1`), dialogue manager & state (`UC3`, `UC4`) | `00:40–04:10` | App startup, `UC1` multi-slot extraction, `UC3` correction + `UC4` ambiguity with state sidebar; runs `test_nlu.py`, `test_dates.py`, `test_dialogue.py` | https://github.com/Rohit-ranjan-soni/bits-sem3-convAI/commit/e8ff74391eeb4387400c10b591525b0e8023e740 `complaint_assistant/nlu/`, `complaint_assistant/dialogue/` |
+| Subir Kumar Biswas | 2025AB05089 | Guardrails (`N1`, `N2`, antibiotic check), guided flow (`UC2`), scenario runner & UI | `04:10–07:10` | `N1`/`N2` guardrails, extended medication check, `UC2` guided multi-turn flow; runs `test_scenarios.py` | https://github.com/Rohit-ranjan-soni/bits-sem3-convAI/commit/c2470446a3b09f691285ecab950715ec40d41d2b `guardrails.py`, `app.py`, `tests/test_scenarios.py` |
+| Shantanu Ranjan Talukdar | 2025AA05366 | Mock services (`UC5`), ticketing persistence, policy retrieval, service failure handling (`N5`) | `07:10–10:10` | `UC5` status lookup + `POL-1` citation, `N5` ticketing outage & retry without duplicates; runs `test_services.py` | [commit links] `complaint_assistant/services/`, `data/` |
+| Uma Maheshwar | 2024AD05477 | Edge/regression test suite (`43` new tests), evaluation metrics & results, limitations analysis, Phase II roadmap & close | `10:10–13:40` | Runs full `pytest` suite (`97` passed), `scripts/run_scenarios.py` (`12/12` scenarios, `153/153` checks), `scripts/eval_nlu.py` (`80.0%` held-out); walks through limitations, Phase II plan, and close | `tests/test_edge_and_regression.py`, `docs/03_testing.md`, `docs/05_phase2_plan.md`, `README.md` |
 
-## Suggested 16-minute video plan
+## Video demonstration plan (13:40)
 
 | Time | Who | Content |
 |---|---|---|
-| 00:00–01:00 | All | Introductions (each member names themselves), problem statement |
-| 01:00–02:00 | Member 4 | Repo structure, `pip install`, `streamlit run app.py` start-up |
-| 02:00–05:30 | Member 1 | NLU code walkthrough, design decision (rule default + LLM option), UC1 live, tests, challenge |
-| 05:30–09:00 | Member 2 | State + dependency graph, UC3 live correction with sidebar, UC4, tests, challenge |
-| 09:00–12:30 | Member 3 | Services/data, UC5 live, failure injection (N5), tests, challenge |
-| 12:30–15:30 | Subir Kumar Biswas | Guardrails (N1/N2) live, UC2, scenario runner + results table, challenge |
-| 15:30–16:00 | All | Limitations and Phase II plan |
+| `00:00–00:40` | All four | Each member introduces themselves, in order |
+| `00:40–04:10` | Rohit Ranjan Soni | Problem, app startup, NLU (`UC1`), dialogue manager (`UC3`, `UC4`) |
+| `04:10–07:10` | Subir Kumar Biswas | Guardrails (`N1`, `N2`, extended antibiotic check), guided flow (`UC2`) |
+| `07:10–10:10` | Shantanu Ranjan Talukdar | Mock services (`UC5`), service failure (`N5`) |
+| `10:10–13:40` | Uma Maheshwar | Tests and results (`97` pytest + scenarios + held-out NLU), limitations, Phase II roadmap, close |
 
 ## Suggested commit plan (so history reflects ownership)
 
-1. Member 3: `data/` + `services/` + `tests/test_services.py`
-2. Member 1: `nlu/` + `tests/test_dates.py`, `tests/test_nlu.py`
-3. Member 2: `dialogue/` + `models.py` + `tests/test_dialogue.py`
-4. Subir Kumar Biswas: `guardrails.py`, `responses.py`, `session.py`, `assistant.py`, `cli.py`, `app.py`, `scenario_runner.py`, `scenarios/`, `scripts/`, `tests/test_scenarios.py`
-5. Member 1: `nlu/llm_nlu.py` + `tests/test_llm_nlu.py`
-6. All: docs, README; tag `assignment-1`
+1. Rohit Ranjan Soni: core `nlu/`, `dialogue/`, initial implementation & matrix update
+2. Subir Kumar Biswas: `guardrails.py` antibiotic check, `tests/test_scenarios.py` verification & matrix update
+3. Shantanu Ranjan Talukdar: `services/` / `data/` tests or verification & matrix update
+4. Uma Maheshwar (`umamaheshwar2024ado5477`): `tests/test_edge_and_regression.py`, `docs/03_testing.md`, `docs/05_phase2_plan.md`, `docs/04_contribution_matrix.md`, `README.md`
+5. All: final check on `assignment-1` tag

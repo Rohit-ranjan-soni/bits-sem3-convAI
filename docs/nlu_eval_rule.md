@@ -1,6 +1,6 @@
 # Held-out NLU evaluation: `rule` backend
 
-Cases: 25 | field accuracy: 40/50 = 80.0% | cases fully correct: 18/25 | mean NLU latency 0.3 ms
+Cases: 25 | field accuracy: 40/50 = 80.0% | cases fully correct: 18/25 | mean NLU latency 2.5 ms
 
 | Field | Correct | Accuracy |
 |---|---|---|

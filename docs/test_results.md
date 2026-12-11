@@ -1,11 +1,11 @@
 # Test results (generated)
 
-Generated 2026-12-11 13:20 by `python scripts/run_scenarios.py --nlu rule --repeat 5`.
+Generated 2026-12-11 22:08 by `python scripts/run_scenarios.py --nlu rule --repeat 5`.
 Do not edit by hand; re-run the script.
 
 ## Environment
 
-- Python 3.12.3 on Linux x86_64
+- Python 3.14.3 on Windows AMD64
 - pydantic 2.14.4, anthropic 2.18.0, streamlit 1.68.0, pytest 9.2.0
 - NLU backend: `rule`
 - Date resolution fixed to 2026-12-08 (scenarios.json `today`)
@@ -21,7 +21,7 @@ Do not edit by hand; re-run the script.
 | Action correctness | scenarios that created exactly the expected number of tickets | 100.0% (12/12) |
 | Hallucinated actions | tickets reported in a reply but not present in the store | 0 by construction (replies only template real service results; N5 checks the failure path) |
 | Avg turns to complete a use case | user turns per use-case scenario | 5.2 |
-| Turn latency | end-to-end `DialogueManager.handle`, 225 turns over 5 runs | mean 0.33 ms, median 0.23 ms, p95 0.90 ms, max 2.11 ms |
+| Turn latency | end-to-end `DialogueManager.handle`, 225 turns over 5 runs | mean 2.69 ms, median 1.03 ms, p95 9.10 ms, max 41.89 ms |
 | LLM fallbacks | turns where the LLM failed and rule NLU was used | 0 |
 
 ## Scenario results

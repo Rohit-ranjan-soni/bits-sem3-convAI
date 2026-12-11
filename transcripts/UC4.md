@@ -22,7 +22,7 @@ Which visit is the complaint about? (reply with the number)
 - tool call: `records.get_patient({"patient_id": "P1001"})` -> `{"found": true}`
 - tool call: `records.find_visits({"patient_id": "P1001", "visit_date": "2026-12-03", "department": null, "doctor_name": null})` -> `{"visit_ids": ["V5003", "V5002"]}`
 - event: ambiguous visit reference: ['V5003', 'V5002']
-- stage after turn: `choosing_visit`; latency 0.42 ms
+- stage after turn: `choosing_visit`; latency 2.2 ms
 - checks: 5/5 passed
 
 ### Turn 2
@@ -39,7 +39,7 @@ Please describe what happened during the visit, in your own words.
 
 - intent: `provide_info` (source: rule)
 - event: visit chosen: V5002
-- stage after turn: `collecting`; latency 0.23 ms
+- stage after turn: `collecting`; latency 1.19 ms
 - checks: 4/4 passed
 
 ### Turn 3
@@ -57,7 +57,7 @@ What outcome would you like? You can choose: an apology, a refund / billing corr
 - intent: `file_complaint` (source: rule)
 - extracted slots: `{"complaint_text": "The billing desk overcharged me for the consultation and the cashier was rude when I asked about it"}`
 - tool call: `classifier.classify({"text": "The billing desk overcharged me for the consultation and the cashier was rude when I asked about it"})` -> `{"category": "billing", "secondary": ["staff_behaviour"], "priority": "medium", "matched": {"staff_behaviour": ["rude"], "billing": ["billing", "overcharged"]}}`
-- stage after turn: `collecting`; latency 0.82 ms
+- stage after turn: `collecting`; latency 3.79 ms
 - checks: 2/2 passed
 
 ### Turn 4
@@ -72,7 +72,7 @@ How should the Patient Relations team contact you: phone, email or SMS?
 
 - intent: `provide_info` (source: rule)
 - extracted slots: `{"desired_resolution": "refund"}`
-- stage after turn: `collecting`; latency 0.15 ms
+- stage after turn: `collecting`; latency 1.03 ms
 - checks: 1/1 passed
 
 ### Turn 5
@@ -96,7 +96,7 @@ Shall I submit this complaint? Reply 'yes' to submit, or tell me what to change.
 
 - intent: `provide_info` (source: rule)
 - extracted slots: `{"contact_pref": "email"}`
-- stage after turn: `review`; latency 0.1 ms
+- stage after turn: `review`; latency 0.37 ms
 - checks: 1/1 passed
 
 ### Turn 6
@@ -116,7 +116,7 @@ Please keep the ticket ID for future reference. Is there anything else I can hel
 
 - intent: `confirm` (source: rule)
 - tool call: `tickets.create_ticket({"patient_id": "P1001", "visit_id": "V5002"})` -> `{"ticket_id": "CMP-20261208-0001", "status": "Registered"}`
-- stage after turn: `submitted`; latency 0.47 ms
+- stage after turn: `submitted`; latency 7.2 ms
 - checks: 2/2 passed
 
 ### Final checks

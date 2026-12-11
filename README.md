@@ -176,42 +176,49 @@ Model and effort are set with `LLM_MODEL` (default `claude-opus-5-5`) and `LLM_E
 ## 5. How to test
 
 ```bash
-pytest                               # 53 tests: unit tests per module + 12 end-to-end scenarios
+pytest                               # 97 tests: unit, edge/regression, and 12 end-to-end scenarios
 python scripts/run_scenarios.py      # regenerates transcripts/*.md and docs/test_results.md
 python scripts/eval_nlu.py           # held-out NLU accuracy -> docs/nlu_eval_rule.md
 python scripts/eval_nlu.py --nlu llm # same set with the Claude backend (needs credentials)
 ```
 
-| Test suite | Covers |
-|---|---|
-| `tests/test_dates.py` | 14 date expressions, "not the 6th" corrections, invalid dates, numbers that are not dates |
-| `tests/test_nlu.py` | multi-slot extraction, context-dependent short answers, correction detection, intents, classifier |
-| `tests/test_services.py` | visit filtering, ambiguous doctor names, failure injection, ticket persistence and IDs, working-day deadlines, policy retrieval |
-| `tests/test_dialogue.py` | dependency invalidation, confirmation gate, re-confirmation after changes, records outage, restart, persistence, guardrails |
-| `tests/test_llm_nlu.py` | Claude output normalisation and fallback on errors or refusals (fake client: no network, no key) |
-| `tests/test_scenarios.py` | the 5 use cases and 7 negative/edge scenarios in [`scenarios/scenarios.json`](scenarios/scenarios.json), checked turn by turn |
+| Test suite | Cases | Covers |
+|---|---:|---|
+| `tests/test_dates.py` | 17 | date expressions, `"not the 6th"` corrections, invalid dates, non-date numbers |
+| `tests/test_nlu.py` | 6 | multi-slot extraction, context-dependent short answers, correction detection, intents, classifier |
+| `tests/test_services.py` | 7 | visit filtering, ambiguous doctor names, failure injection, ticket persistence and IDs, working-day deadlines, policy retrieval |
+| `tests/test_dialogue.py` | 8 | dependency invalidation, confirmation gate, re-confirmation after changes, records outage, restart, persistence, guardrails |
+| `tests/test_llm_nlu.py` | 3 | Claude output normalisation and fallback on errors or refusals (fake client: offline, deterministic) |
+| `tests/test_edge_and_regression.py` | 43 | status-check interruption and resume, post-submission immutability, multi-complaint sessions, goodbye/help honesty, denial at review, patient-ID correction, category override, invalid visit choices, guardrail precedence, classifier tie-breaking, `POL-1`–`POL-6` citations, year-boundary SLA, session sanitisation, JSONL audit logs |
+| `tests/test_scenarios.py` | 13 | the 5 use cases and 7 negative/edge scenarios in [`scenarios/scenarios.json`](scenarios/scenarios.json), plus extended medication guardrail/logging check |
 
-The scenarios are defined once in `scenarios/scenarios.json` and used by both the tests and the transcript/report generator, so the tests, transcripts and results tables always agree.
+The scenarios are defined once in `scenarios/scenarios.json` and shared by both `pytest` and the transcript/report generator, guaranteeing that automated assertions, transcripts, and report tables stay in sync.
 
-### Results (rule-based NLU, date fixed to 2026-12-08)
+### Results (rule-based NLU, date fixed to `2026-12-08`)
 
 | Metric | Result |
 |---|---|
-| Use-case task success | **5/5** |
-| All scenarios, including negative/edge | **12/12** (153 turn-level checks) |
-| Tickets created exactly as expected | 12/12 scenarios; no ticket without confirmation, no duplicate on retry |
-| **Held-out NLU field accuracy** (25 unseen phrasings) | **80%** (18/25 cases fully correct) |
-| Turn latency (225 turns, 5 runs) | mean 0.16 ms, p95 0.50 ms |
+| Automated pytest suite | **97/97 passed** |
+| Use-case task success (`UC1`–`UC5`) | **5/5** |
+| All scenarios (`UC1`–`UC5`, `N1`–`N7`) | **12/12** (`153/153` turn and final checks) |
+| Action correctness | **100.0%** (`12/12` scenarios; no ticket without confirmation, no duplicate on retry) |
+| Hallucinated actions | **0** by construction |
+| Held-out NLU field accuracy (`25` unseen phrasings) | **80.0%** (`40/50` fields; `18/25` cases fully correct) |
+| Turn latency (`225` turns, `5` runs) | **2.69 ms** mean, **9.10 ms** p95 (target `< 100 ms`) |
 
-The scenario results come from scenarios that were used during development. The **held-out** figure is the honest estimate of how well the rule-based NLU handles new phrasing. Full tables: [docs/test_results.md](docs/test_results.md), [docs/nlu_eval_rule.md](docs/nlu_eval_rule.md).
+While the `12/12` scenario pass rate verifies the core requirements on development scenarios, the **80.0% held-out NLU score** provides an unbiased estimate on unseen phrasing. Full tables: [docs/test_results.md](docs/test_results.md), [docs/nlu_eval_rule.md](docs/nlu_eval_rule.md).
 
 ### Known limitations
 
-- The rule-based NLU misses some phrasings: "Tuesday last week", "Dr Iyer not Dr Rao", complaints with no keyword such as "barely looked at my rash", and casual commands like "start from scratch". The Claude backend is meant to close these gaps.
-- The classifier is keyword-based, and identity is checked by patient ID only (no authentication).
-- A submitted ticket cannot be edited from the chat. English only. Single-process JSON storage.
+- **Rule-based NLU gaps**: misses multi-word relative dates (`"Tuesday last week"`), plural week offsets (`"2 weeks ago"`), doctor negation (`"Dr Iyer not Dr Rao"`), implicit complaints without keywords (`"barely looked at my rash"`), out-of-lexicon commands (`"hang on, don't submit yet"`, `"start from scratch"`), and policy questions containing `"complaint"` (`"who gets to see my complaint?"`). The optional `ClaudeNLU` backend addresses these paraphrasing gaps.
+- **Keyword classification & small-corpus retrieval**: category routing uses keyword counts (default priority breaks ties), and `PolicyKnowledgeBase` uses token overlap over 6 static sections.
+- **Security & persistence boundaries**: identity is checked by patient ID only (no OTP/authentication), submitted tickets cannot be edited from chat, English-only input is supported, JSON storage is single-process only, and `TurnLogger` does not sanitise `session_id` filenames like `SessionStore` does.
 
-More detail, plus the defects found and fixed during development: [docs/03_testing.md](docs/03_testing.md).
+Full evaluation justification, defects fixed during development, and limitations: [docs/03_testing.md](docs/03_testing.md).
+
+### Phase II roadmap & Phase I close
+
+Phase I delivers the complete offline core assistant (`97` passing tests, `5/5` use cases, `0` hallucinated tickets). Advanced capabilities—default LLM NLU with rule verification over a 100+ case benchmark, vector RAG over an expanded policy handbook, multi-step resolution workflows with approval checkpoints, OTP/PII security hardening, LLM-as-judge evaluation, OpenTelemetry AgentOps tracing, and multilingual support—are **planned for Phase II only** and documented in [docs/05_phase2_plan.md](docs/05_phase2_plan.md).
 
 ---
 
