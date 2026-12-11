@@ -15,7 +15,7 @@ Hello! I'm the Patient Complaint Assistant. I can record a complaint about a hos
 ```
 
 - intent: `greet` (source: rule)
-- stage after turn: `collecting`; latency 0.05 ms
+- stage after turn: `collecting`; latency 0.13 ms
 - checks: 2/2 passed
 
 ### Turn 2
@@ -29,7 +29,7 @@ Could you share your patient ID? It starts with P followed by 4 digits (for exam
 ```
 
 - intent: `file_complaint` (source: rule)
-- stage after turn: `collecting`; latency 0.12 ms
+- stage after turn: `collecting`; latency 0.23 ms
 - checks: 2/2 passed
 
 ### Turn 3
@@ -45,7 +45,7 @@ On what date was the visit you want to complain about? (e.g. '3 Dec' or 'last Fr
 - intent: `provide_info` (source: rule)
 - extracted slots: `{"patient_id": "P1004"}`
 - tool call: `records.get_patient({"patient_id": "P1004"})` -> `{"found": true}`
-- stage after turn: `collecting`; latency 0.05 ms
+- stage after turn: `collecting`; latency 0.12 ms
 - checks: 3/3 passed
 
 ### Turn 4
@@ -63,7 +63,7 @@ Please describe what happened during the visit, in your own words.
 - intent: `provide_info` (source: rule)
 - extracted slots: `{"visit_date": "2026-12-02"}`
 - tool call: `records.find_visits({"patient_id": "P1004", "visit_date": "2026-12-02", "department": null, "doctor_name": null})` -> `{"visit_ids": ["V5010"]}`
-- stage after turn: `collecting`; latency 0.08 ms
+- stage after turn: `collecting`; latency 0.2 ms
 - checks: 5/5 passed
 
 ### Turn 5
@@ -81,7 +81,7 @@ What outcome would you like? You can choose: an apology, a refund / billing corr
 - intent: `file_complaint` (source: rule)
 - extracted slots: `{"complaint_text": "They charged me twice for the ECG at the billing counter"}`
 - tool call: `classifier.classify({"text": "They charged me twice for the ECG at the billing counter"})` -> `{"category": "billing", "secondary": [], "priority": "medium", "matched": {"billing": ["billing", "charged"]}}`
-- stage after turn: `collecting`; latency 0.27 ms
+- stage after turn: `collecting`; latency 0.52 ms
 - checks: 4/4 passed
 
 ### Turn 6
@@ -96,7 +96,7 @@ How should the Patient Relations team contact you: phone, email or SMS?
 
 - intent: `provide_info` (source: rule)
 - extracted slots: `{"desired_resolution": "refund"}`
-- stage after turn: `collecting`; latency 0.06 ms
+- stage after turn: `collecting`; latency 0.13 ms
 - checks: 2/2 passed
 
 ### Turn 7
@@ -120,7 +120,7 @@ Shall I submit this complaint? Reply 'yes' to submit, or tell me what to change.
 
 - intent: `provide_info` (source: rule)
 - extracted slots: `{"contact_pref": "sms"}`
-- stage after turn: `review`; latency 0.05 ms
+- stage after turn: `review`; latency 0.13 ms
 - checks: 3/3 passed
 
 ### Turn 8
@@ -140,7 +140,7 @@ Please keep the ticket ID for future reference. Is there anything else I can hel
 
 - intent: `confirm` (source: rule)
 - tool call: `tickets.create_ticket({"patient_id": "P1004", "visit_id": "V5010"})` -> `{"ticket_id": "CMP-20261208-0001", "status": "Registered"}`
-- stage after turn: `submitted`; latency 0.3 ms
+- stage after turn: `submitted`; latency 0.5 ms
 - checks: 3/3 passed
 
 ### Final checks

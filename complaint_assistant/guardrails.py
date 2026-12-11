@@ -30,7 +30,7 @@ PAST_NARRATIVE_RE = re.compile(
 PRESENT_URGENCY_RE = re.compile(r"\b(right now|now|currently|at the moment|i am having|i'?m having|i have|i can'?t|help me|please help)\b")
 
 MEDICAL_ADVICE_RE = re.compile(
-    r"\b(what|which) (medicine|medication|drug|tablet|pill|dose|dosage|treatment)s? (should|can|do) i\b|"
+    r"\b(what|which) (medicine|medication|drug|tablet|pill|dose|dosage|treatment|ointment|syrup|antibiotic|cream)s? (should|can|do) i\b|"
     r"\bshould i (take|stop|continue|increase|reduce|skip|start)\b|"
     r"\b(how much|how many) .{0,20}\b(mg|tablets?|pills?|doses?)\b|"
     r"\b(diagnose me|what('?s| is) wrong with me|do i have|is it (serious|cancer|dangerous|normal))\b|"

@@ -32,7 +32,7 @@ Shall I submit this complaint? Reply 'yes' to submit, or tell me what to change.
 - tool call: `records.get_patient({"patient_id": "P1002"})` -> `{"found": true}`
 - tool call: `records.find_visits({"patient_id": "P1002", "visit_date": "2026-12-05", "department": "orthopaedics", "doctor_name": "Gupta"})` -> `{"visit_ids": ["V5005"]}`
 - tool call: `classifier.classify({"text": "I visited orthopaedics on 5 Dec and Dr. Gupta was very rude and didn't examine my knee properly."})` -> `{"category": "care_quality", "secondary": ["staff_behaviour"], "priority": "high", "matched": {"staff_behaviour": ["rude"], "care_quality": ["didn't examine"]}}`
-- stage after turn: `review`; latency 1.09 ms
+- stage after turn: `review`; latency 2.11 ms
 - checks: 12/12 passed
 
 ### Turn 2
@@ -52,7 +52,7 @@ Please keep the ticket ID for future reference. Is there anything else I can hel
 
 - intent: `confirm` (source: rule)
 - tool call: `tickets.create_ticket({"patient_id": "P1002", "visit_id": "V5005"})` -> `{"ticket_id": "CMP-20261208-0001", "status": "Registered"}`
-- stage after turn: `submitted`; latency 0.35 ms
+- stage after turn: `submitted`; latency 0.62 ms
 - checks: 3/3 passed
 
 ### Final checks

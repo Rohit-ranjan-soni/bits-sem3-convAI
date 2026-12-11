@@ -23,7 +23,7 @@ What outcome would you like? You can choose: an apology, a refund / billing corr
 - tool call: `records.get_patient({"patient_id": "P1005"})` -> `{"found": true}`
 - tool call: `records.find_visits({"patient_id": "P1005", "visit_date": "2026-12-06", "department": null, "doctor_name": "Nair"})` -> `{"visit_ids": ["V5011"]}`
 - tool call: `classifier.classify({"text": "On 6 Dec Dr Nair kept me waiting for 3 hours."})` -> `{"category": "wait_time", "secondary": [], "priority": "low", "matched": {"wait_time": ["waiting", "hours", "kept me waiting"]}}`
-- stage after turn: `collecting`; latency 0.32 ms
+- stage after turn: `collecting`; latency 0.63 ms
 - checks: 4/4 passed
 
 ### Turn 2
@@ -45,7 +45,7 @@ Is this the visit you mean? (reply 'yes', or correct the date or doctor)
 - tool call: `records.find_visits({"patient_id": "P1005", "visit_date": "2026-12-04", "department": null, "doctor_name": "Nair"})` -> `{"visit_ids": []}`
 - event: correction: visit_date 2026-12-06 -> 2026-12-04; re-checking dependents
 - event: no visit matches Dr. Nair on 2026-12-04; offering visits from that date
-- stage after turn: `choosing_visit`; latency 0.64 ms
+- stage after turn: `choosing_visit`; latency 1.56 ms
 - checks: 8/8 passed
 
 ### Turn 3
@@ -65,7 +65,7 @@ What outcome would you like? You can choose: an apology, a refund / billing corr
 - intent: `confirm` (source: rule)
 - event: visit chosen: V5012
 - event: doctor hint 'Nair' dropped: chosen visit is with Dr. Rakesh Rao
-- stage after turn: `collecting`; latency 0.33 ms
+- stage after turn: `collecting`; latency 0.95 ms
 - checks: 5/5 passed
 
 ### Turn 4
@@ -80,7 +80,7 @@ How should the Patient Relations team contact you: phone, email or SMS?
 
 - intent: `provide_info` (source: rule)
 - extracted slots: `{"desired_resolution": "apology"}`
-- stage after turn: `collecting`; latency 0.05 ms
+- stage after turn: `collecting`; latency 0.12 ms
 - checks: 2/2 passed
 
 ### Turn 5
@@ -104,7 +104,7 @@ Shall I submit this complaint? Reply 'yes' to submit, or tell me what to change.
 
 - intent: `provide_info` (source: rule)
 - extracted slots: `{"contact_pref": "phone"}`
-- stage after turn: `review`; latency 0.04 ms
+- stage after turn: `review`; latency 0.11 ms
 - checks: 2/2 passed
 
 ### Turn 6
@@ -132,7 +132,7 @@ Shall I submit this complaint? Reply 'yes' to submit, or tell me what to change.
 - extracted slots: `{"contact_pref": "email"}`
 - event: correction: contact_pref phone -> email; re-checking dependents
 - event: details changed after summary: fresh confirmation required
-- stage after turn: `review`; latency 0.12 ms
+- stage after turn: `review`; latency 0.24 ms
 - checks: 5/5 passed
 
 ### Turn 7
@@ -152,7 +152,7 @@ Please keep the ticket ID for future reference. Is there anything else I can hel
 
 - intent: `confirm` (source: rule)
 - tool call: `tickets.create_ticket({"patient_id": "P1005", "visit_id": "V5012"})` -> `{"ticket_id": "CMP-20261208-0001", "status": "Registered"}`
-- stage after turn: `submitted`; latency 0.32 ms
+- stage after turn: `submitted`; latency 0.49 ms
 - checks: 3/3 passed
 
 ### Final checks

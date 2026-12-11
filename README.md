@@ -122,7 +122,7 @@ All transcripts, including the tool calls made on each turn: [transcripts/](tran
 **Requirements:** Python 3.10 or newer. No API key is needed for the default mode.
 
 ```bash
-git clone https://github.com/rohit-r-soni/bits-sem3-convAI.git
+git clone https://github.com/Rohit-ranjan-soni/bits-sem3-convAI.git
 cd bits-sem3-convAI
 
 python -m venv .venv

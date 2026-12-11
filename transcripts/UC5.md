@@ -16,7 +16,7 @@ For privacy, please confirm the patient ID linked to CMP-20261130-0001.
 
 - intent: `check_status` (source: rule)
 - extracted slots: `{"ticket_id": "CMP-20261130-0001"}`
-- stage after turn: `status_lookup`; latency 0.14 ms
+- stage after turn: `status_lookup`; latency 0.29 ms
 - checks: 2/2 passed
 
 ### Turn 2
@@ -35,7 +35,7 @@ Ticket CMP-20261130-0001: status 'Under review'.
 - intent: `provide_info` (source: rule)
 - extracted slots: `{"patient_id": "P1003"}`
 - tool call: `tickets.get_ticket({"ticket_id": "CMP-20261130-0001", "patient_id": "P1003"})` -> `{"found": true}`
-- stage after turn: `collecting`; latency 0.08 ms
+- stage after turn: `collecting`; latency 0.2 ms
 - checks: 3/3 passed
 
 ### Turn 3
@@ -50,7 +50,7 @@ Every complaint is acknowledged immediately with a ticket ID. The target respons
 
 - intent: `policy_question` (source: rule)
 - tool call: `policy_kb.search({"query": "How long does it usually take to resolve a complaint?"})` -> `{"hits": ["POL-1"]}`
-- stage after turn: `collecting`; latency 0.28 ms
+- stage after turn: `collecting`; latency 0.57 ms
 - checks: 3/3 passed
 
 ### Final checks
